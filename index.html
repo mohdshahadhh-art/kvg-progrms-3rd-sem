@@ -1,0 +1,2619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COPYPASTA — KVG Java, DSA &amp; Git Lab Code Vault</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131822;
+      --surface-2: #1a2130;
+      --border: #252f42;
+      --text: #e6edf7;
+      --muted: #8b9bb4;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --java: #f59e0b;
+      --c: #38bdf8;
+      --git: #34d399;
+      --code-bg: #0d1117;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 14, 20, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #6366f1, #06b6d4);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #fff;
+      letter-spacing: -0.5px;
+      box-shadow: 0 4px 18px rgba(99, 102, 241, 0.35);
+    }
+
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 420px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 10px 38px 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-kbd {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 22px 20px 60px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab:hover {
+      color: var(--text);
+      border-color: #3a4763;
+    }
+
+    .tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .tab .count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: #384663;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .badge.java {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--java);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .badge.c {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--c);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .badge.git {
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--git);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+    }
+
+    .prog-num {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .card h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 13px;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .code-preview {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+      font-size: 12px;
+      color: #c9d1d9;
+      overflow: hidden;
+      max-height: 120px;
+      position: relative;
+      white-space: pre;
+    }
+
+    .code-preview::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 36px;
+      background: linear-gradient(transparent, var(--code-bg));
+      pointer-events: none;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      border-color: #475573;
+      background: #222b3e;
+    }
+
+    .btn-primary {
+      flex: 1;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-primary.copied,
+    .step-copy-btn.copied {
+      background: var(--green) !important;
+      border-color: var(--green) !important;
+      color: #fff !important;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 900px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .modal-title h3 {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .modal-title span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .modal-body {
+      padding: 0;
+      overflow: auto;
+      background: var(--code-bg);
+    }
+
+    .modal-body pre {
+      padding: 18px 20px;
+      font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #e6edf3;
+      white-space: pre;
+      tab-size: 4;
+    }
+
+    /* Step-by-step view for Git programs inside modal */
+    .steps-list {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .step-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .step-code-wrap {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .step-code-wrap pre {
+      padding: 11px 78px 11px 14px;
+      font-size: 13px;
+      overflow-x: auto;
+    }
+
+    .step-copy-btn {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .step-copy-btn:hover {
+      border-color: var(--accent);
+      background: #222b3e;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--green);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo">CP</div>
+        <div>
+          <h1>COPYPASTA</h1>
+          <p>KVG Java, DSA &amp; Git Lab — 1-Click Code Copy</p>
+        </div>
+      </div>
+      <div class="search-wrap">
+        <input id="searchInput" type="text" placeholder="Search programs (e.g. stack, tree, rebase, stash)..." />
+        <span class="search-kbd">/</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">
+          <h3 id="modalTitle">Program</h3>
+          <span id="modalSubtitle"></span>
+        </div>
+        <div class="modal-actions">
+          <button class="btn" id="modalDownloadBtn">Download</button>
+          <button class="btn btn-primary" id="modalCopyBtn">Copy Code</button>
+          <button class="btn" id="modalCloseBtn">Close</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <pre id="modalCode"></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied to clipboard!</div>
+
+  <script>
+const JAVA_PROGRAMS = [
+  {
+    "id": "java-1",
+    "category": "java",
+    "categoryLabel": "Java Lab",
+    "number": "Java 1",
+    "title": "Matrix Addition (Order N)",
+    "lang": "java",
+    "filename": "Program1.java",
+    "description": "1. Develop a Java program to add TWO matrices of suitable order N.",
+    "code": "package matrixaddition;\nimport java.util.Scanner;\npublic class Matrixaddition {\n    public static void main (String[] args)\n    {\n       Scanner sc=new Scanner(System.in);\n       System.out.print(\"enter the size of the matrix\");\n        int n = sc.nextInt();\n        int[][] a = new int[n][n];\n        int[][] b = new int[n][n];\n        int[][] sum = new int[n][n];\n        System.out.println(\"Enter all the elements of first matrix:\");\n        for (int i = 0; i < n; i++)\n        {\n            for (int j = 0; j < n; j++)\n            {\n                a[i][j] = sc.nextInt();\n            }\n        }\n\n        //Initialize the second matrix\n        System.out.println(\"Enter  the elements of second matrix:\");\n            for (int i = 0; i < n; i++)\n            {\n                for (int j = 0; j < n; j++)\n                {\n                    b[i][j] = sc.nextInt();\n                }\n            }\n        // Add the matrices\n        for (int i = 0; i < n; i++)\n            {\n            for (int j = 0; j < n; j++)\n            {\n              sum[i][j] = a[i][j] + b[i][j];\n            }\n        }\n        // Print the result\n        System.out.println (\"Sum of matrices is: \");\n        for (int i = 0; i < n; i++)\n            {\n            for (int j = 0; j < n; j++)\n                {\n                  System.out.print (sum[i][j] + \" \");\n                }\n            System.out.println ();\n            }\n        }\n}"
+  },
+  {
+    "id": "java-2",
+    "category": "java",
+    "categoryLabel": "Java Lab",
+    "number": "Java 2",
+    "title": "Stack Operations (Max 10)",
+    "lang": "java",
+    "filename": "Program2.java",
+    "description": "2. Develop a stack class to hold a maximum of 10 integers with suitable methods. Develop a Java main method to illustrate Stack operations.",
+    "code": "package stack;\nimport java.util.Scanner;\nclass Stack\n{\nint s[]=new int[10]; int top= -1;\nint size=3;\n    void push(int i)\n    {\n        if(top==size-1)\n            System.out.println(\"Stack Overflow\");\n        else\n        {\n            s[++top] = i;\n        }\n    }\n    void pop( )\n    {\n        if (top == -1)\n        {\n            System.out.println(\"Stack Underflow\");\n        }\n        else\n        {\n            System.out.println(\" Popped Element= \" + s[top]);\n            top--;\n        }\n    }\n    void display( )\n    {\n        if(top == -1)\n        {\n         System.out.println(\"Stack is Empty\\n\");\n        }\n        else\n        {\n            System.out.println(\"Stack Elements are:\\n\");\n            for (int i = top; i >= 0; i--)\n            System.out.println(s[i]);\n        }\n    }\n}\n\n\n\n\n\npublic class StackDemo {\n\n    public static void main(String args[])\n{\nScanner scan = new Scanner(System.in);\nStack stk = new Stack();\nfor(;;)\n{\n    System.out.println(\"\\n---Stack Operations---\");\n    System.out.println(\"1. Push\");\n    System.out.println(\"2. Pop\");\n    System.out.println(\"3. Display\");\n    System.out.println(\"4. Exit\");\n    System.out.println(\"Enter your choice:\\n\");\n    int choice = scan.nextInt();\n    switch (choice)\n    {\n        case 1 :\n        System.out.println(\"Enter the elementto push\");\n        stk.push(scan.nextInt());\n        break;\n        case 2 : stk.pop();\n        break;\n        case 3 : stk.display();\n        break;\n        case 4 : System.exit(0);\n        default :\n        System.out.println(\"Invalid Choice\\n\");\n        break;\n    }\n}\n}\n    \n}"
+  },
+  {
+    "id": "java-3",
+    "category": "java",
+    "categoryLabel": "Java Lab",
+    "number": "Java 3",
+    "title": "Student Class & Details",
+    "lang": "java",
+    "filename": "Program3.java",
+    "description": "3. Create a Java class called Student with the USN,Name,Branch,Phone details as variables within it. Write a Java program to create N Student objects and print the USN, Name, Branch, and Phone of these objects with suitable headings.",
+    "code": "package studentdetails;\nimport java.util.Scanner;\n\nclass Student {\n    String usn;\n    String name;\n    String branch;\n    String phone;\n\n    // Constructor\n    Student(String usn, String name, String branch, String phone) {\n        this.usn = usn;\n        this.name = name;\n        this.branch = branch;\n        this.phone = phone;\n    }\n\n    // Method to display student details\n    void display() {\n        System.out.printf(\"%-15s %-20s %-15s %-15s\\n\", usn, name, branch, phone);\n    }\n}\n\npublic class StudentDetails {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n\n        System.out.print(\"Enter number of students: \");\n        int n = sc.nextInt();\n        sc.nextLine(); // consume newline\n\n        Student[] students = new Student[n];\n\n        // Input student details\n        for (int i = 0; i < n; i++) {\n            System.out.println(\"\\nEnter details of Student \" + (i + 1) + \":\");\n            System.out.print(\"USN: \");\n            String usn = sc.nextLine();\n            System.out.print(\"Name: \");\n            String name = sc.nextLine();\n            System.out.print(\"Branch: \");\n            String branch = sc.nextLine();\n            System.out.print(\"Phone: \");\n            String phone = sc.nextLine();\n\n            students[i] = new Student(usn, name, branch, phone);\n        }\n\n        // Print student details\n        System.out.println(\"\\n--- Student Details ---\");\n        System.out.printf(\"%-15s %-20s %-15s %-15s\\n\", \"USN\", \"Name\", \"Branch\", \"Phone\");\n        System.out.println(\"---------------------------------------------------------------\");\n        for (Student s : students) {\n            s.display();\n        }\n\n        sc.close();\n    }\n}"
+  },
+  {
+    "id": "java-4",
+    "category": "java",
+    "categoryLabel": "Java Lab",
+    "number": "Java 4",
+    "title": "Shape Polymorphism (Circle, Triangle, Square)",
+    "lang": "java",
+    "filename": "Program4.java",
+    "description": "4. Develop a Java program to create a class named Shape. Create three sub classes, namely: circle, triangle and square. Each class has two member functions named draw and erase. Demonstrate the concepts of polymorphism by developing appropriate methods, defining member data, and implementing the main program.",
+    "code": "// Base class\n    class Shape {\n    String name;               // member data\n\n    Shape(String name) {\n        this.name = name;\n    }\n\n    void draw() {\n        System.out.println(\"Drawing a generic shape\");\n    }\n\n    void erase() {\n        System.out.println(\"Erasing a generic shape\");\n    }\n}\n\n// Subclass Circle\nclass Circle extends Shape {\n    double radius;  // member data\n\n    Circle(double radius) {\n        super(\"Circle\");\n        this.radius = radius;\n    }\n\n    @Override\n    void draw() {\n        System.out.println(\"Drawing a \" + name + \" with radius \" + radius);\n    }\n\n    @Override\n    void erase() {\n        System.out.println(\"Erasing the \" + name);\n    }\n}\n\n// Subclass Triangle\nclass Triangle extends Shape {\n    double base, height;  // member data\n\n    Triangle(double base, double height) {\n        super(\"Triangle\");\n        this.base = base;\n        this.height = height;\n    }\n\n    @Override\n    void draw() {\n        System.out.println(\"Drawing a \" + name + \" with base \" + base + \" and height \" + height);\n    }\n\n    @Override\n    void erase() {\n        System.out.println(\"Erasing the \" + name);\n    }\n}\n\n// Subclass Square\nclass Square extends Shape {\n    double side;  // member data\n\n    Square(double side) {\n        super(\"Square\");\n        this.side = side;\n    }\n\n    @Override\n    void draw() {\n        System.out.println(\"Drawing a \" + name + \" with side \" + side);\n    }\n\n    @Override\n    void erase() {\n        System.out.println(\"Erasing the \" + name);\n    }\n}\n\n// Main class to demonstrate polymorphism\npublic class PolymorphismDemo {\n    public static void main(String[] args) {\n        // Base class reference pointing to different subclass objects\n        Shape s;\n\n        s = new Circle(5.0);\n        s.draw();\n        s.erase();\n\n        s = new Triangle(4.0, 3.0);\n        s.draw();\n        s.erase();\n\n        s = new Square(6.0);\n        s.draw();\n        s.erase();\n    }\n}"
+  },
+  {
+    "id": "java-5",
+    "category": "java",
+    "categoryLabel": "Java Lab",
+    "number": "Java 5",
+    "title": "Resizable Interface & Rectangle",
+    "lang": "java",
+    "filename": "Program5.java",
+    "description": "5. Develop a Java program to create an interface Resizable with methods resizeWidth(int width) and resizeHeight(int height) that allow an object to be resized. Create a class Rectangle that implements the Resizable interface and implements the resize methods. Package resizedemo; interface Resizable { void resizeWidth(int width); void resizeHeight(int height); }",
+    "code": "class Rectangle implements Resizable {\n    int width;\n    int height;\n\n    Rectangle(int width, int height) \n{\n        this.width = width;\n        this.height = height;\n    }\n\n    public void resizeWidth(int width)\n {\n        this.width = width;\n    }\n\n    public void resizeHeight(int height)\n {\n        this.height = height;\n    }\n\n    void display() \n{\n        System.out.println(\"Width is : \" + width);\n        System.out.println(\"Height is : \" + height);\n    }\n}\n\npublic class Resizedemo {\n    public static void main(String[] args) {\n        Rectangle r = new Rectangle(10, 5);\n\n        System.out.println(\"Original Rectangle:\");\n        r.display();\n\n        r.resizeWidth(20);\n        r.resizeHeight(15);\n\n        System.out.println(\"\\nResized Rectangle:\");\n        r.display();\n    }\n}"
+  },
+  {
+    "id": "java-6",
+    "category": "java",
+    "categoryLabel": "Java Lab",
+    "number": "Java 6",
+    "title": "Custom Package (MyPack)",
+    "lang": "java",
+    "filename": "Program6.java",
+    "description": "6. Develop a Java program to create a package named mypack and import & implement it in a suitable class.",
+    "code": "// Create a package and name it as MyPack. \n// Create a java class as Hello.java in Mypack \n\npackage MyPack;\n public class Hello \n{\n public void display() \n{\n System.out.println(\"Hello from MyPack!\");\n }\n }\n\n\n // Create a java file as PackeageDemo.java in your regular folder.\n\n import MyPack.Hello; \npublic class PackageDemo \n{\n public static void main(String[] args) \n{\n Hello h = new Hello(); \nh.display(); \n}\n }"
+  },
+  {
+    "id": "java-7",
+    "category": "java",
+    "categoryLabel": "Java Lab",
+    "number": "Java 7",
+    "title": "User-Defined Exception (DivisionByZero)",
+    "lang": "java",
+    "filename": "Program7.java",
+    "description": "",
+    "code": "import java.util.Scanner;\n\n// User-defined exception class\nclass DivisionByZeroException extends Exception {\n    public DivisionByZeroException(String message) {\n        super(message);\n    }\n}\n\npublic class DivisionDemo {\n    public static void main(String[] args)\n {\n        Scanner sc = new Scanner(System.in);\n\n        try {\n            System.out.print(\"Enter numerator: \");\n            int num = sc.nextInt();\n\n            System.out.print(\"Enter denominator: \");\n            int den = sc.nextInt();\n\n            // Throwing custom exception\n            if (den == 0) {\n                throw new DivisionByZeroException(  \"Error: Division by zero is not allowed );\n            }\n\n            int result = num / den;\n            System.out.println(\"Result = \" + result);\n        }\n        catch (DivisionByZeroException e) {\n            System.out.println(\"Caught Exception: \" + e.getMessage());\n        }\n        finally {\n            System.out.println(\"Finally block executed.\");\n        }\n\n        sc.close();\n    }\n}"
+  },
+  {
+    "id": "java-8",
+    "category": "java",
+    "categoryLabel": "Java Lab",
+    "number": "Java 8",
+    "title": "Multithreading (MyThread with super)",
+    "lang": "java",
+    "filename": "Program8.java",
+    "description": "8. Develop a program to create a class MyThread with a class constructor, call the base class constructor, using super and start the thread. The run method of the class starts after this. It can be observed that both main thread and created child thread are executed concurrently.",
+    "code": "class MyThread extends Thread {\n  // Constructor\n    MyThread() {\n        // Calling base class constructor\n        super(\"Child Thread\");\n        System.out.println(\"Child Thread Created: \" + this);\n        \n        // Starting the thread\n        start();\n    }\n\n    // Thread execution starts here\n    public void run() {\n        try {\n            for (int i = 1; i <= 5; i++) {\n                System.out.println(\"Child Thread: \" + i);\n                Thread.sleep(500);\n            }\n        } catch (InterruptedException e) {\n            System.out.println(\"Child Thread Interrupted\");\n        }\n\n        System.out.println(\"Child Thread Exiting\");\n    }\n}\n\n// Main class\npublic class ThreadDemo {\n    public static void main(String[] args) {\n\n        // Create child thread\n        new MyThread();\n\n        try {\n            for (int i = 1; i <= 5; i++) {\n                System.out.println(\"Main Thread: \" + i);\n                Thread.sleep(1000);\n            }\n        } catch (InterruptedException e) {\n            System.out.println(\"Main Thread Interrupted\");\n        }\n\n        System.out.println(\"Main Thread Exiting\");\n    }\n}"
+  },
+  {
+    "id": "java-9",
+    "category": "java",
+    "categoryLabel": "Java Lab",
+    "number": "Java 9",
+    "title": "Department Enum (valueOf)",
+    "lang": "java",
+    "filename": "Program9.java",
+    "description": "9. Develop a Java program using an enumeration called Department containing CSE, ISE, ECE, and MECH. Accept a department name as input and display the selected department using valueOf().",
+    "code": "import java.util.Scanner;\n\n// Enum declaration\nenum Department {\n    CSE, ISE, ECE, MECH\n}\n\npublic class DepartmentDemo {\n    public static void main(String[] args) {\n\n        Scanner sc = new Scanner(System.in);\n\n        System.out.print(\"Enter Department (CSE/ISE/ECE/MECH): \");\n        String deptName = sc.nextLine();\n\n        try {\n            // Convert String to Enum using valueOf()\n            Department dept = Department.valueOf(deptName.toUpperCase());\n\n            System.out.println(\"Selected Department: \" + dept);\n        } catch (IllegalArgumentException e) {\n            System.out.println(\"Invalid Department Name\");\n        }\n\n        sc.close();\n    }\n}"
+  },
+  {
+    "id": "java-10",
+    "category": "java",
+    "categoryLabel": "Java Lab",
+    "number": "Java 10",
+    "title": "Wrapper Classes & Autoboxing (Marks)",
+    "lang": "java",
+    "filename": "Program10.java",
+    "description": "10. Develop a Java program to read the marks of three subjects as strings, convert them into wrapper objects, calculate the total and average using autoboxing/unboxing and display the result.",
+    "code": "import java.util.Scanner;\n\npublic class MarksCalculator {\n    public static void main(String[] args) {\n\n        Scanner sc = new Scanner(System.in);\n\n        // Read marks as strings\n        System.out.print(\"Enter marks of Subject 1: \");\n        String s1 = sc.nextLine();\n\n        System.out.print(\"Enter marks of Subject 2: \");\n        String s2 = sc.nextLine();\n\n        System.out.print(\"Enter marks of Subject 3: \");\n        String s3 = sc.nextLine();\n\n        // Convert strings to Integer wrapper objects\n        Integer mark1 = Integer.valueOf(s1);\n        Integer mark2 = Integer.valueOf(s2);\n        Integer mark3 = Integer.valueOf(s3);\n\n        // Unboxing occurs during arithmetic operations\n        int total = mark1 + mark2 + mark3;\n\n        // Autoboxing\n        Integer totalMarks = total;\n\n        double average = totalMarks / 3.0;\n\n        // Display results\n        System.out.println(\"\\nTotal Marks = \" + totalMarks);\n        System.out.println(\"Average Marks = \" + average);\n\n        sc.close();\n    }\n}"
+  }
+];
+
+const DSA_PROGRAMS = [
+  {
+    id: "dsa-a1",
+    category: "dsa-a",
+    categoryLabel: "DSA Part A",
+    number: "Part A - 1",
+    title: "Library Book Management (Dynamic Memory)",
+    lang: "c",
+    filename: "part_a_prog1.c",
+    description: "Develop a menu-driven C program using a Book structure and dynamic memory allocation (realloc) with create(), display(), search(), issueBook(), and returnBook() functions.",
+    code: `#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+struct Book
+{
+    int Book_ID;
+    char Title[100];
+    char Author[100];
+    float Price;
+    int Availability; // 1 = Available, 0 = Issued
+};
+
+struct Book *books = NULL;
+int N = 0;
+
+/* Function to create/add book records */
+void create()
+{
+    int newBooks, i;
+    struct Book *temp;
+
+    printf("\\nEnter number of books to add: ");
+    scanf("%d", &newBooks);
+
+    if (newBooks <= 0)
+    {
+        printf("Invalid number of books!\\n");
+        return;
+    }
+
+    /* Increase memory for new books */
+    temp = (struct Book *)realloc(books, (N + newBooks) * sizeof(struct Book));
+    if (temp == NULL)
+    {
+        printf("Memory allocation failed!\\n");
+        return;
+    }
+    books = temp;
+
+    printf("\\nEnter details of %d books:\\n", newBooks);
+    for (i = N; i < N + newBooks; i++)
+    {
+        printf("\\nBook %d\\n", i + 1);
+        printf("Enter Book ID: ");
+        scanf("%d", &books[i].Book_ID);
+        printf("Enter Title: ");
+        scanf(" %99[^\\n]", books[i].Title);
+        printf("Enter Author: ");
+        scanf(" %99[^\\n]", books[i].Author);
+        printf("Enter Price: ");
+        scanf("%f", &books[i].Price);
+        books[i].Availability = 1;
+    }
+
+    N = N + newBooks;
+    printf("\\nBook records added successfully!\\n");
+}
+
+/* Function to display all books */
+void display()
+{
+    int i;
+    if (N == 0)
+    {
+        printf("\\nNo book records available!\\n");
+        return;
+    }
+
+    printf("\\n========== BOOK RECORDS ==========\\n");
+    for (i = 0; i < N; i++)
+    {
+        printf("\\nBook ID      : %d", books[i].Book_ID);
+        printf("\\nTitle        : %s", books[i].Title);
+        printf("\\nAuthor       : %s", books[i].Author);
+        printf("\\nPrice        : %.2f", books[i].Price);
+        if (books[i].Availability == 1)
+            printf("\\nAvailability : Available\\n");
+        else
+            printf("\\nAvailability : Issued\\n");
+    }
+}
+
+/* Function to search book by ID */
+void search()
+{
+    int id, i;
+    int found = 0;
+
+    if (N == 0)
+    {
+        printf("\\nNo book records available!\\n");
+        return;
+    }
+
+    printf("\\nEnter Book ID to search: ");
+    scanf("%d", &id);
+
+    for (i = 0; i < N; i++)
+    {
+        if (books[i].Book_ID == id)
+        {
+            printf("\\n========== BOOK FOUND ==========\\n");
+            printf("Book ID      : %d\\n", books[i].Book_ID);
+            printf("Title        : %s\\n", books[i].Title);
+            printf("Author       : %s\\n", books[i].Author);
+            printf("Price        : %.2f\\n", books[i].Price);
+            if (books[i].Availability == 1)
+                printf("Availability : Available\\n");
+            else
+                printf("Availability : Issued\\n");
+            found = 1;
+            break;
+        }
+    }
+
+    if (found == 0)
+        printf("\\nBook not found!\\n");
+}
+
+/* Function to issue a book */
+void issueBook()
+{
+    int id, i;
+    int found = 0;
+
+    if (N == 0)
+    {
+        printf("\\nNo book records available!\\n");
+        return;
+    }
+
+    printf("\\nEnter Book ID to issue: ");
+    scanf("%d", &id);
+
+    for (i = 0; i < N; i++)
+    {
+        if (books[i].Book_ID == id)
+        {
+            found = 1;
+            if (books[i].Availability == 1)
+            {
+                books[i].Availability = 0;
+                printf("\\nBook issued successfully!\\n");
+            }
+            else
+            {
+                printf("\\nBook is already issued!\\n");
+            }
+            break;
+        }
+    }
+
+    if (found == 0)
+        printf("\\nBook not found!\\n");
+}
+
+/* Function to return a book */
+void returnBook()
+{
+    int id, i;
+    int found = 0;
+
+    if (N == 0)
+    {
+        printf("\\nNo book records available!\\n");
+        return;
+    }
+
+    printf("\\nEnter Book ID to return: ");
+    scanf("%d", &id);
+
+    for (i = 0; i < N; i++)
+    {
+        if (books[i].Book_ID == id)
+        {
+            found = 1;
+            if (books[i].Availability == 0)
+            {
+                books[i].Availability = 1;
+                printf("\\nBook returned successfully!\\n");
+            }
+            else
+            {
+                printf("\\nBook was not issued!\\n");
+            }
+            break;
+        }
+    }
+
+    if (found == 0)
+        printf("\\nBook not found!\\n");
+}
+
+/* Main function */
+int main()
+{
+    int choice;
+    do
+    {
+        printf("\\n\\n========== LIBRARY MENU ==========");
+        printf("\\n1. Add Book Records");
+        printf("\\n2. Display All Book Records");
+        printf("\\n3. Search Book by Book ID");
+        printf("\\n4. Issue a Book");
+        printf("\\n5. Return a Book");
+        printf("\\n6. Exit");
+        printf("\\nEnter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+        case 1:
+            create();
+            break;
+        case 2:
+            display();
+            break;
+        case 3:
+            search();
+            break;
+        case 4:
+            issueBook();
+            break;
+        case 5:
+            returnBook();
+            break;
+        case 6:
+            printf("\\nExiting program...\\n");
+            break;
+        default:
+            printf("\\nInvalid choice!\\n");
+        }
+    } while (choice != 6);
+
+    free(books);
+    return 0;
+}`
+  },
+  {
+    id: "dsa-a2",
+    category: "dsa-a",
+    categoryLabel: "DSA Part A",
+    number: "Part A - 2",
+    title: "Sparse Matrix (Triplet, Addition & Transpose)",
+    lang: "c",
+    filename: "part_a_prog2.c",
+    description: "Read and display sparse matrices in normal and triplet form, perform addition of two sparse matrices, and compute the transpose of a sparse matrix.",
+    code: `#include <stdio.h>
+#define MAX 50
+
+struct Term
+{
+    int row;
+    int col;
+    int value;
+};
+
+/* Read sparse matrix in triplet form */
+void readSparse(struct Term a[])
+{
+    int i, rows, cols, n;
+    printf("Enter number of rows and columns: ");
+    scanf("%d %d", &rows, &cols);
+    printf("Enter number of non-zero elements: ");
+    scanf("%d", &n);
+
+    a[0].row = rows;
+    a[0].col = cols;
+    a[0].value = n;
+
+    printf("Enter row, column and value of each non-zero element:\\n");
+    for (i = 1; i <= n; i++)
+    {
+        scanf("%d %d %d", &a[i].row, &a[i].col, &a[i].value);
+    }
+}
+
+/* Display normal matrix */
+void displayMatrix(struct Term a[])
+{
+    int i, j, k = 1;
+    printf("\\n");
+    for (i = 0; i < a[0].row; i++)
+    {
+        for (j = 0; j < a[0].col; j++)
+        {
+            if (k <= a[0].value && a[k].row == i && a[k].col == j)
+            {
+                printf("%d\\t", a[k].value);
+                k++;
+            }
+            else
+            {
+                printf("0\\t");
+            }
+        }
+        printf("\\n");
+    }
+}
+
+/* Display sparse matrix in triplet form */
+void displaySparse(struct Term a[])
+{
+    int i;
+    printf("\\nRow\\tColumn\\tValue\\n");
+    for (i = 0; i <= a[0].value; i++)
+    {
+        printf("%d\\t%d\\t%d\\n", a[i].row, a[i].col, a[i].value);
+    }
+}
+
+/* Transpose of sparse matrix */
+void transpose(struct Term a[], struct Term t[])
+{
+    int i, j, k = 1;
+    t[0].row = a[0].col;
+    t[0].col = a[0].row;
+    t[0].value = a[0].value;
+
+    for (i = 0; i < a[0].col; i++)
+    {
+        for (j = 1; j <= a[0].value; j++)
+        {
+            if (a[j].col == i)
+            {
+                t[k].row = a[j].col;
+                t[k].col = a[j].row;
+                t[k].value = a[j].value;
+                k++;
+            }
+        }
+    }
+}
+
+/* Addition of two sparse matrices */
+void addSparse(struct Term a[], struct Term b[], struct Term sum[])
+{
+    int i = 1, j = 1, k = 1;
+    int value;
+
+    if (a[0].row != b[0].row || a[0].col != b[0].col)
+    {
+        printf("\\nMatrix addition not possible!\\n");
+        sum[0].value = 0;
+        return;
+    }
+
+    sum[0].row = a[0].row;
+    sum[0].col = a[0].col;
+
+    while (i <= a[0].value && j <= b[0].value)
+    {
+        if (a[i].row < b[j].row || (a[i].row == b[j].row && a[i].col < b[j].col))
+        {
+            sum[k++] = a[i++];
+        }
+        else if (b[j].row < a[i].row || (a[i].row == b[j].row && b[j].col < a[i].col))
+        {
+            sum[k++] = b[j++];
+        }
+        else
+        {
+            value = a[i].value + b[j].value;
+            if (value != 0)
+            {
+                sum[k].row = a[i].row;
+                sum[k].col = a[i].col;
+                sum[k].value = value;
+                k++;
+            }
+            i++;
+            j++;
+        }
+    }
+
+    while (i <= a[0].value)
+        sum[k++] = a[i++];
+    while (j <= b[0].value)
+        sum[k++] = b[j++];
+
+    sum[0].value = k - 1;
+}
+
+int main()
+{
+    struct Term A[MAX], B[MAX], Sum[MAX], T[MAX];
+
+    printf("Enter details of Matrix A\\n");
+    readSparse(A);
+    printf("\\nMatrix A:");
+    displayMatrix(A);
+    printf("\\nMatrix A in sparse form:");
+    displaySparse(A);
+
+    printf("\\nEnter details of Matrix B\\n");
+    readSparse(B);
+    printf("\\nMatrix B:");
+    displayMatrix(B);
+    printf("\\nMatrix B in sparse form:");
+    displaySparse(B);
+
+    /* Addition */
+    addSparse(A, B, Sum);
+    if (Sum[0].value != 0)
+    {
+        printf("\\nAddition of A and B:");
+        displayMatrix(Sum);
+        printf("\\nAddition in sparse form:");
+        displaySparse(Sum);
+    }
+
+    /* Transpose */
+    transpose(A, T);
+    printf("\\nTranspose of Matrix A:");
+    displayMatrix(T);
+    printf("\\nTranspose in sparse form:");
+    displaySparse(T);
+
+    return 0;
+}`
+  },
+  {
+    id: "dsa-a3",
+    category: "dsa-a",
+    categoryLabel: "DSA Part A",
+    number: "Part A - 3",
+    title: "Stack Operations (Array Implementation)",
+    lang: "c",
+    filename: "part_a_prog3.c",
+    description: "Menu-driven C program for Stack of Integers (MAX = 20) supporting Push, Pop, Overflow/Underflow demonstration, and Display.",
+    code: `#include <stdio.h>
+#define MAX 20
+
+int stack[MAX];
+int top = -1;
+
+/* Push an element */
+void push()
+{
+    int item;
+    if (top == MAX - 1)
+    {
+        printf("\\nStack Overflow!\\n");
+        return;
+    }
+    printf("Enter element to push: ");
+    scanf("%d", &item);
+    top++;
+    stack[top] = item;
+    printf("%d pushed into stack.\\n", item);
+}
+
+/* Pop an element */
+void pop()
+{
+    if (top == -1)
+    {
+        printf("\\nStack Underflow!\\n");
+        return;
+    }
+    printf("%d popped from stack.\\n", stack[top]);
+    top--;
+}
+
+/* Display stack */
+void display()
+{
+    int i;
+    if (top == -1)
+    {
+        printf("\\nStack is empty.\\n");
+        return;
+    }
+    printf("\\nStack elements are:\\n");
+    for (i = top; i >= 0; i--)
+    {
+        printf("%d\\n", stack[i]);
+    }
+    printf("Top = %d\\n", top);
+}
+
+int main()
+{
+    int choice;
+    do
+    {
+        printf("\\n========== STACK MENU ==========");
+        printf("\\n1. Push");
+        printf("\\n2. Pop");
+        printf("\\n3. Display Stack");
+        printf("\\n4. Exit");
+        printf("\\nEnter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+        case 1:
+            push();
+            break;
+        case 2:
+            pop();
+            break;
+        case 3:
+            display();
+            break;
+        case 4:
+            printf("\\nExiting program...\\n");
+            break;
+        default:
+            printf("\\nInvalid choice!\\n");
+        }
+    } while (choice != 4);
+
+    return 0;
+}`
+  },
+  {
+    id: "dsa-a4",
+    category: "dsa-a",
+    categoryLabel: "DSA Part A",
+    number: "Part A - 4",
+    title: "Printer Queue Simulation (Linear Queue)",
+    lang: "c",
+    filename: "part_a_prog4.c",
+    description: "Simulate a Printer Queue using a Queue data structure: add print job, process print job, display waiting job count, and handle overflow/underflow.",
+    code: `#include <stdio.h>
+#define MAX 20
+
+int queue[MAX];
+int front = -1;
+int rear = -1;
+
+/* Add a print job */
+void addJob()
+{
+    int job;
+    if (rear == MAX - 1)
+    {
+        printf("\\nQueue Overflow! Cannot add more print jobs.\\n");
+        return;
+    }
+    printf("Enter Print Job ID: ");
+    scanf("%d", &job);
+    if (front == -1)
+        front = 0;
+    rear++;
+    queue[rear] = job;
+    printf("Print job %d added successfully.\\n", job);
+}
+
+/* Process a print job */
+void processJob()
+{
+    if (front == -1 || front > rear)
+    {
+        printf("\\nQueue Underflow! No print jobs waiting.\\n");
+        return;
+    }
+    printf("Processing Print Job %d...\\n", queue[front]);
+    front++;
+    /* Reset queue when it becomes empty */
+    if (front > rear)
+    {
+        front = -1;
+        rear = -1;
+    }
+}
+
+/* Display number of waiting jobs */
+void displayCount()
+{
+    if (front == -1)
+    {
+        printf("\\nNumber of print jobs waiting: 0\\n");
+    }
+    else
+    {
+        printf("\\nNumber of print jobs waiting: %d\\n", rear - front + 1);
+    }
+}
+
+int main()
+{
+    int choice;
+    do
+    {
+        printf("\\n========== PRINTER QUEUE ==========");
+        printf("\\n1. Add Print Job");
+        printf("\\n2. Process Print Job");
+        printf("\\n3. Display Number of Waiting Jobs");
+        printf("\\n4. Exit");
+        printf("\\nEnter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+        case 1:
+            addJob();
+            break;
+        case 2:
+            processJob();
+            break;
+        case 3:
+            displayCount();
+            break;
+        case 4:
+            printf("\\nExiting program...\\n");
+            break;
+        default:
+            printf("\\nInvalid choice!\\n");
+        }
+    } while (choice != 4);
+
+    return 0;
+}`
+  },
+  {
+    id: "dsa-a5",
+    category: "dsa-a",
+    categoryLabel: "DSA Part A",
+    number: "Part A - 5",
+    title: "Polynomial Addition (Singly Circular Linked List)",
+    lang: "c",
+    filename: "part_a_prog5.c",
+    description: "Represent and add two polynomials POLY1 and POLY2 using a Singly Circular Linked List (SCLL) with header nodes, storing the result in POLYSUM.",
+    code: `#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    int coeff, power;
+    struct node *next;
+};
+
+/* Create header node */
+struct node* create()
+{
+    struct node *head;
+    head = (struct node*)malloc(sizeof(struct node));
+    head->next = head;
+    return head;
+}
+
+/* Insert a term */
+void insert(struct node *head, int c, int p)
+{
+    struct node *newnode, *temp;
+    newnode = (struct node*)malloc(sizeof(struct node));
+    newnode->coeff = c;
+    newnode->power = p;
+    temp = head;
+    while (temp->next != head)
+        temp = temp->next;
+    newnode->next = head;
+    temp->next = newnode;
+}
+
+void read(struct node *head)
+{
+    int degree, i, c;
+    printf("Enter degree: ");
+    scanf("%d", &degree);
+    for (i = degree; i >= 0; i--)
+    {
+        printf("Coefficient of x^%d: ", i);
+        scanf("%d", &c);
+        if (c != 0)
+            insert(head, c, i);
+    }
+}
+
+void display(struct node *head)
+{
+    struct node *temp = head->next;
+    while (temp != head)
+    {
+        printf("%dx^%d", temp->coeff, temp->power);
+        if (temp->next != head)
+            printf(" + ");
+        temp = temp->next;
+    }
+    printf("\\n");
+}
+
+/* Add two polynomials */
+struct node* add(struct node *p1, struct node *p2)
+{
+    struct node *sum = create();
+    struct node *a = p1->next;
+    struct node *b = p2->next;
+
+    while (a != p1 && b != p2)
+    {
+        if (a->power == b->power)
+        {
+            insert(sum, a->coeff + b->coeff, a->power);
+            a = a->next;
+            b = b->next;
+        }
+        else if (a->power > b->power)
+        {
+            insert(sum, a->coeff, a->power);
+            a = a->next;
+        }
+        else
+        {
+            insert(sum, b->coeff, b->power);
+            b = b->next;
+        }
+    }
+
+    while (a != p1)
+    {
+        insert(sum, a->coeff, a->power);
+        a = a->next;
+    }
+    while (b != p2)
+    {
+        insert(sum, b->coeff, b->power);
+        b = b->next;
+    }
+
+    return sum;
+}
+
+int main()
+{
+    struct node *POLY1, *POLY2, *POLYSUM;
+    POLY1 = create();
+    POLY2 = create();
+
+    printf("\\nEnter POLY1\\n");
+    read(POLY1);
+    printf("\\nEnter POLY2\\n");
+    read(POLY2);
+
+    printf("\\nPOLY1 = ");
+    display(POLY1);
+    printf("POLY2 = ");
+    display(POLY2);
+
+    POLYSUM = add(POLY1, POLY2);
+    printf("POLYSUM = ");
+    display(POLYSUM);
+
+    return 0;
+}`
+  },
+  {
+    id: "dsa-a6",
+    category: "dsa-a",
+    categoryLabel: "DSA Part A",
+    number: "Part A - 6",
+    title: "Binary Tree & Traversals (Preorder, Inorder, Postorder)",
+    lang: "c",
+    filename: "part_a_prog6.c",
+    description: "Menu-driven C program to create a Binary Tree and display its Preorder, Inorder, and Postorder traversals.",
+    code: `#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    int data;
+    struct node *left;
+    struct node *right;
+};
+
+/* Create a new node */
+struct node* newNode(int data)
+{
+    struct node *temp;
+    temp = (struct node*)malloc(sizeof(struct node));
+    temp->data = data;
+    temp->left = NULL;
+    temp->right = NULL;
+    return temp;
+}
+
+/* Insert an element */
+struct node* insert(struct node *root, int data)
+{
+    if (root == NULL)
+        return newNode(data);
+    if (data < root->data)
+        root->left = insert(root->left, data);
+    else
+        root->right = insert(root->right, data);
+    return root;
+}
+
+/* Create Binary Tree */
+struct node* createTree()
+{
+    struct node *root = NULL;
+    int n, i, data;
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+    printf("Enter elements: ");
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &data);
+        root = insert(root, data);
+    }
+    return root;
+}
+
+/* Preorder: Root Left Right */
+void preorder(struct node *root)
+{
+    if (root != NULL)
+    {
+        printf("%d ", root->data);
+        preorder(root->left);
+        preorder(root->right);
+    }
+}
+
+/* Inorder: Left Root Right */
+void inorder(struct node *root)
+{
+    if (root != NULL)
+    {
+        inorder(root->left);
+        printf("%d ", root->data);
+        inorder(root->right);
+    }
+}
+
+/* Postorder: Left Right Root */
+void postorder(struct node *root)
+{
+    if (root != NULL)
+    {
+        postorder(root->left);
+        postorder(root->right);
+        printf("%d ", root->data);
+    }
+}
+
+int main()
+{
+    struct node *root = NULL;
+    int choice;
+    do
+    {
+        printf("\\n\\n========== BINARY TREE MENU ==========");
+        printf("\\n1. Create Binary Tree");
+        printf("\\n2. Display Preorder");
+        printf("\\n3. Display Inorder");
+        printf("\\n4. Display Postorder");
+        printf("\\n5. Exit");
+        printf("\\nEnter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+        case 1:
+            root = createTree();
+            printf("Binary Tree created successfully.\\n");
+            break;
+        case 2:
+            printf("Preorder: ");
+            preorder(root);
+            printf("\\n");
+            break;
+        case 3:
+            printf("Inorder: ");
+            inorder(root);
+            printf("\\n");
+            break;
+        case 4:
+            printf("Postorder: ");
+            postorder(root);
+            printf("\\n");
+            break;
+        case 5:
+            printf("Exiting...\\n");
+            break;
+        default:
+            printf("Invalid choice!\\n");
+        }
+    } while (choice != 5);
+
+    return 0;
+}`
+  },
+  {
+    id: "dsa-b1",
+    category: "dsa-b",
+    categoryLabel: "DSA Part B",
+    number: "Part B - 1",
+    title: "Infix to Postfix Conversion & Bracket Validation",
+    lang: "c",
+    filename: "part_b_prog1.c",
+    description: "Read an infix expression with alphanumeric operands, operators (+, -, *, /, %, ^), and brackets (), {}, [], validate bracket nesting & syntax, and convert to postfix.",
+    code: `#include <stdio.h>
+#include <ctype.h>
+#include <string.h>
+#define MAX 100
+
+char stack[MAX];
+int top = -1;
+
+void push(char ch)
+{
+    stack[++top] = ch;
+}
+
+char pop()
+{
+    return stack[top--];
+}
+
+char peek()
+{
+    return stack[top];
+}
+
+int precedence(char ch)
+{
+    if (ch == '^')
+        return 3;
+    if (ch == '*' || ch == '/' || ch == '%')
+        return 2;
+    if (ch == '+' || ch == '-')
+        return 1;
+    return 0;
+}
+
+int isOpening(char ch)
+{
+    return ch == '(' || ch == '{' || ch == '[';
+}
+
+int isClosing(char ch)
+{
+    return ch == ')' || ch == '}' || ch == ']';
+}
+
+int matching(char open, char close)
+{
+    return (open == '(' && close == ')') ||
+           (open == '{' && close == '}') ||
+           (open == '[' && close == ']');
+}
+
+int main()
+{
+    char infix[MAX], postfix[MAX];
+    int i, k = 0;
+    char ch;
+
+    printf("Enter infix expression: ");
+    scanf("%s", infix);
+
+    /* Validation and conversion */
+    top = -1;
+    for (i = 0; infix[i] != '\\0'; i++)
+    {
+        ch = infix[i];
+
+        /* Operand */
+        if (isalnum(ch))
+        {
+            postfix[k++] = ch;
+        }
+        /* Opening bracket */
+        else if (isOpening(ch))
+        {
+            push(ch);
+        }
+        /* Closing bracket */
+        else if (isClosing(ch))
+        {
+            if (top == -1 || !matching(peek(), ch))
+            {
+                printf("Invalid Expression\\n");
+                return 0;
+            }
+            while (top != -1 && !isOpening(peek()))
+                postfix[k++] = pop();
+            pop(); /* remove opening bracket */
+        }
+        /* Operator */
+        else if (ch == '+' || ch == '-' || ch == '*' || ch == '/' || ch == '%' || ch == '^')
+        {
+            /* Operator must have operands on both sides */
+            if (i == 0 || infix[i + 1] == '\\0' || isOpening(infix[i + 1]) || isClosing(infix[i - 1]))
+            {
+                printf("Invalid Expression\\n");
+                return 0;
+            }
+            while (top != -1 && !isOpening(peek()) && precedence(peek()) >= precedence(ch))
+            {
+                postfix[k++] = pop();
+            }
+            push(ch);
+        }
+        else
+        {
+            printf("Invalid Character\\n");
+            return 0;
+        }
+    }
+
+    /* Check remaining brackets */
+    while (top != -1)
+    {
+        if (isOpening(peek()))
+        {
+            printf("Invalid Expression\\n");
+            return 0;
+        }
+        postfix[k++] = pop();
+    }
+
+    postfix[k] = '\\0';
+    printf("Valid Infix Expression\\n");
+    printf("Postfix Expression: %s\\n", postfix);
+
+    return 0;
+}`
+  },
+  {
+    id: "dsa-b2",
+    category: "dsa-b",
+    categoryLabel: "DSA Part B",
+    number: "Part B - 2",
+    title: "Student Record Management (Singly Linked List)",
+    lang: "c",
+    filename: "part_b_prog2.c",
+    description: "Menu-driven C program using a Singly Linked List to create student records, display all, filter by semester, insert after a given student's name, and delete by USN.",
+    code: `#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+struct student
+{
+    char usn[20];
+    char name[30];
+    int sem;
+    char dept[20];
+    struct student *next;
+};
+
+struct student *head = NULL;
+
+/* Create and insert at end */
+void create()
+{
+    struct student *newnode, *temp;
+    newnode = (struct student *)malloc(sizeof(struct student));
+    printf("Enter USN: ");
+    scanf("%s", newnode->usn);
+    printf("Enter Name: ");
+    scanf("%s", newnode->name);
+    printf("Enter Semester: ");
+    scanf("%d", &newnode->sem);
+    printf("Enter Department: ");
+    scanf("%s", newnode->dept);
+    newnode->next = NULL;
+
+    if (head == NULL)
+        head = newnode;
+    else
+    {
+        temp = head;
+        while (temp->next != NULL)
+            temp = temp->next;
+        temp->next = newnode;
+    }
+    printf("Student added successfully!\\n");
+}
+
+/* Display all students */
+void display()
+{
+    struct student *temp = head;
+    if (head == NULL)
+    {
+        printf("No records found.\\n");
+        return;
+    }
+    printf("\\nUSN\\tName\\tSem\\tDepartment\\n");
+    while (temp != NULL)
+    {
+        printf("%s\\t%s\\t%d\\t%s\\n", temp->usn, temp->name, temp->sem, temp->dept);
+        temp = temp->next;
+    }
+}
+
+/* Display students of a given semester */
+void displaySemester()
+{
+    struct student *temp = head;
+    int sem, found = 0;
+    printf("Enter semester: ");
+    scanf("%d", &sem);
+    while (temp != NULL)
+    {
+        if (temp->sem == sem)
+        {
+            printf("%s\\t%s\\t%d\\t%s\\n", temp->usn, temp->name, temp->sem, temp->dept);
+            found = 1;
+        }
+        temp = temp->next;
+    }
+    if (found == 0)
+        printf("No students found in this semester.\\n");
+}
+
+/* Insert after a given student's name */
+void insertAfter()
+{
+    struct student *temp = head;
+    struct student *newnode;
+    char name[30];
+    printf("Enter student's name: ");
+    scanf("%s", name);
+    while (temp != NULL)
+    {
+        if (strcmp(temp->name, name) == 0)
+            break;
+        temp = temp->next;
+    }
+    if (temp == NULL)
+    {
+        printf("Student not found.\\n");
+        return;
+    }
+    newnode = (struct student *)malloc(sizeof(struct student));
+    printf("Enter USN: ");
+    scanf("%s", newnode->usn);
+    printf("Enter Name: ");
+    scanf("%s", newnode->name);
+    printf("Enter Semester: ");
+    scanf("%d", &newnode->sem);
+    printf("Enter Department: ");
+    scanf("%s", newnode->dept);
+    newnode->next = temp->next;
+    temp->next = newnode;
+    printf("Student inserted successfully!\\n");
+}
+
+/* Delete based on USN */
+void deleteStudent()
+{
+    struct student *temp = head;
+    struct student *prev = NULL;
+    char usn[20];
+    printf("Enter USN to delete: ");
+    scanf("%s", usn);
+    while (temp != NULL)
+    {
+        if (strcmp(temp->usn, usn) == 0)
+            break;
+        prev = temp;
+        temp = temp->next;
+    }
+    if (temp == NULL)
+    {
+        printf("Student not found.\\n");
+        return;
+    }
+    if (prev == NULL)
+        head = temp->next;
+    else
+        prev->next = temp->next;
+    free(temp);
+    printf("Student deleted successfully!\\n");
+}
+
+int main()
+{
+    int choice;
+    while (1)
+    {
+        printf("\\n--- STUDENT RECORD MENU ---\\n");
+        printf("1. Create Student Record\\n");
+        printf("2. Display All Records\\n");
+        printf("3. Display by Semester\\n");
+        printf("4. Insert After Name\\n");
+        printf("5. Delete by USN\\n");
+        printf("6. Exit\\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+        case 1:
+            create();
+            break;
+        case 2:
+            display();
+            break;
+        case 3:
+            displaySemester();
+            break;
+        case 4:
+            insertAfter();
+            break;
+        case 5:
+            deleteStudent();
+            break;
+        case 6:
+            exit(0);
+        default:
+            printf("Invalid choice!\\n");
+        }
+    }
+    return 0;
+}`
+  }
+];
+
+const GIT_PROGRAMS = [
+  {
+    id: "git-1",
+    category: "git",
+    categoryLabel: "Git Lab",
+    number: "Git 1",
+    title: "Setting Up and Basic Commands",
+    lang: "git",
+    filename: "git_program1.sh",
+    description: "1. Initialize a new Git repository in a directory. Create a new file, add it to the staging area, and commit the changes with an appropriate commit message.",
+    steps: [
+      { label: "Create directory and enter it", code: "mkdir exp1_basic_repo\ncd exp1_basic_repo" },
+      { label: "Initialize a new Git repository", code: "git init" },
+      { label: "Create a new file", code: "touch sample.txt" },
+      { label: "Add file to staging area", code: "git add sample.txt" },
+      { label: "Commit staged changes", code: "git commit -m \"Initial commit: Add sample.txt\"" },
+      { label: "Verify status and commit log", code: "git status\ngit log --oneline" }
+    ],
+    code: `# 1. Create directory and enter it
+mkdir exp1_basic_repo
+cd exp1_basic_repo
+
+# 2. Initialize a new Git repository
+git init
+
+# 3. Create a new file
+touch sample.txt
+
+# 4. Add file to staging area (use 'git add .' for all files)
+git add sample.txt
+
+# 5. Commit staged changes
+git commit -m "Initial commit: Add sample.txt"
+
+# 6. Verify status and commit log
+git status
+git log --oneline`
+  },
+  {
+    id: "git-2",
+    category: "git",
+    categoryLabel: "Git Lab",
+    number: "Git 2",
+    title: "Create, Switch & Merge Branches",
+    lang: "git",
+    filename: "git_program2.sh",
+    description: "2. Create a new branch named “feature-branch.” Switch to the “master” branch. Merge the “feature-branch” into “master.”",
+    steps: [
+      { label: "Setup workspace and initialize repo", code: "mkdir exp2_branching\ncd exp2_branching\ngit init" },
+      { label: "Create initial commit on master", code: "git checkout -B master\necho \"Initial content on master\" > main_file.txt\ngit add main_file.txt\ngit commit -m \"Initial commit on master\"" },
+      { label: "Create feature-branch", code: "git branch feature-branch" },
+      { label: "Switch to feature-branch and commit", code: "git checkout feature-branch\necho \"New feature content\" > feature.txt\ngit add feature.txt\ngit commit -m \"Add feature.txt in feature-branch\"" },
+      { label: "Switch back to master", code: "git checkout master" },
+      { label: "Merge feature-branch into master", code: "git merge feature-branch" },
+      { label: "Verify merge history", code: "git log --oneline --graph\nls" }
+    ],
+    code: `# 1. Setup workspace and initialize repo
+mkdir exp2_branching
+cd exp2_branching
+git init
+
+# 2. Create initial commit on master
+git checkout -B master
+echo "Initial content on master" > main_file.txt
+git add main_file.txt
+git commit -m "Initial commit on master"
+
+# 3. Create feature-branch
+git branch feature-branch
+
+# 4. Switch to feature-branch and commit
+git checkout feature-branch
+echo "New feature content" > feature.txt
+git add feature.txt
+git commit -m "Add feature.txt in feature-branch"
+
+# 5. Switch back to master
+git checkout master
+
+# 6. Merge feature-branch into master
+git merge feature-branch
+
+# 7. Verify merge history
+git log --oneline --graph
+ls`
+  },
+  {
+    id: "git-3",
+    category: "git",
+    categoryLabel: "Git Lab",
+    number: "Git 3",
+    title: "Stash Changes, Switch & Reapply",
+    lang: "git",
+    filename: "git_program3.sh",
+    description: "3. Write the commands to stash your changes, switch branches, and then apply the stashed changes.",
+    steps: [
+      { label: "Setup workspace and initialize repo", code: "mkdir exp3_stashing\ncd exp3_stashing\ngit init" },
+      { label: "Create initial commit and bugfix-branch", code: "git checkout -B master\necho \"Base code for application\" > app.txt\ngit add app.txt\ngit commit -m \"Base commit: Add app.txt\"\ngit branch bugfix-branch" },
+      { label: "Modify file (uncommitted work)", code: "echo \"Work-in-progress draft code...\" >> app.txt\ngit status" },
+      { label: "Stash uncommitted changes", code: "git stash" },
+      { label: "Switch to bugfix-branch", code: "git checkout bugfix-branch" },
+      { label: "Switch back to master", code: "git checkout master" },
+      { label: "Apply stashed changes", code: "git stash apply" },
+      { label: "Verify restored changes", code: "git status\ncat app.txt" }
+    ],
+    code: `# 1. Setup workspace and initialize repo
+mkdir exp3_stashing
+cd exp3_stashing
+git init
+
+# 2. Create initial commit and bugfix-branch
+git checkout -B master
+echo "Base code for application" > app.txt
+git add app.txt
+git commit -m "Base commit: Add app.txt"
+git branch bugfix-branch
+
+# 3. Modify file (uncommitted work)
+echo "Work-in-progress draft code..." >> app.txt
+git status
+
+# 4. Stash uncommitted changes
+git stash
+
+# 5. Switch to bugfix-branch
+git checkout bugfix-branch
+
+# 6. Switch back to master
+git checkout master
+
+# 7. Apply stashed changes (or use 'git stash pop')
+git stash apply
+
+# 8. Verify restored changes
+git status
+cat app.txt`
+  },
+  {
+    id: "git-4",
+    category: "git",
+    categoryLabel: "Git Lab",
+    number: "Git 4",
+    title: "Clone a Remote Repository",
+    lang: "git",
+    filename: "git_program4.sh",
+    description: "4. Clone a remote Git repository to your local machine (includes offline local bare-repo simulation).",
+    steps: [
+      { label: "Create workspace directory", code: "mkdir exp4_cloning\ncd exp4_cloning" },
+      { label: "Clone remote repository via HTTPS", code: "git clone https://github.com/octocat/Hello-World.git" },
+      { label: "Enter cloned repository", code: "cd Hello-World" },
+      { label: "Verify remote connection", code: "git remote -v" },
+      { label: "Check commit history", code: "git log --oneline -5" },
+      { label: "Offline alternative: bare remote simulation", code: "mkdir exp4_local_remote\ncd exp4_local_remote\ngit init --bare central_remote.git\ngit clone central_remote.git local_copy\ncd local_copy\ngit remote -v" }
+    ],
+    code: `# 1. Create workspace directory
+mkdir exp4_cloning
+cd exp4_cloning
+
+# 2. Clone remote repository via HTTPS
+git clone https://github.com/octocat/Hello-World.git
+
+# 3. Enter cloned repository
+cd Hello-World
+
+# 4. Verify remote connection
+git remote -v
+
+# 5. Check commit history
+git log --oneline -5
+
+# --- Alternative: Offline Local Remote Simulation ---
+mkdir exp4_local_remote
+cd exp4_local_remote
+git init --bare central_remote.git
+git clone central_remote.git local_copy
+cd local_copy
+git remote -v`
+  },
+  {
+    id: "git-5",
+    category: "git",
+    categoryLabel: "Git Lab",
+    number: "Git 5",
+    title: "Fetch and Rebase from Remote",
+    lang: "git",
+    filename: "git_program5.sh",
+    description: "5. Fetch the latest changes from a remote repository and rebase your local branch onto the updated remote branch.",
+    steps: [
+      { label: "Create simulated central bare remote", code: "mkdir exp5_fetch_rebase\ncd exp5_fetch_rebase\ngit init --bare central_remote.git" },
+      { label: "Clone teammate repo and push initial commit", code: "git clone central_remote.git teammate_clone\ncd teammate_clone\ngit checkout -B master\necho \"Initial shared content\" > shared.txt\ngit add shared.txt\ngit commit -m \"Initial commit on master\"\ngit push origin master\ncd .." },
+      { label: "Clone local repo and make local commit", code: "git clone central_remote.git my_local_repo\ncd my_local_repo\necho \"My personal local work\" >> local_work.txt\ngit add local_work.txt\ngit commit -m \"Local commit: Add local_work.txt\"" },
+      { label: "Simulate teammate pushing upstream update", code: "cd ../teammate_clone\necho \"Teammate update from upstream\" >> remote_update.txt\ngit add remote_update.txt\ngit commit -m \"Upstream commit: Add remote_update.txt\"\ngit push origin master\ncd ../my_local_repo" },
+      { label: "Fetch latest remote changes", code: "git fetch origin" },
+      { label: "Rebase local branch onto origin/master", code: "git rebase origin/master" },
+      { label: "Verify rebased history", code: "git log --oneline --graph" }
+    ],
+    code: `# 1. Create simulated central bare remote
+mkdir exp5_fetch_rebase
+cd exp5_fetch_rebase
+git init --bare central_remote.git
+
+# 2. Clone teammate repo and push initial commit
+git clone central_remote.git teammate_clone
+cd teammate_clone
+git checkout -B master
+echo "Initial shared content" > shared.txt
+git add shared.txt
+git commit -m "Initial commit on master"
+git push origin master
+cd ..
+
+# 3. Clone local repo and make local commit
+git clone central_remote.git my_local_repo
+cd my_local_repo
+echo "My personal local work" >> local_work.txt
+git add local_work.txt
+git commit -m "Local commit: Add local_work.txt"
+
+# 4. Simulate teammate pushing upstream update
+cd ../teammate_clone
+echo "Teammate update from upstream" >> remote_update.txt
+git add remote_update.txt
+git commit -m "Upstream commit: Add remote_update.txt"
+git push origin master
+cd ../my_local_repo
+
+# 5. Fetch latest remote changes
+git fetch origin
+
+# 6. Rebase local branch onto origin/master
+git rebase origin/master
+
+# 7. Verify rebased history
+git log --oneline --graph`
+  },
+  {
+    id: "git-6",
+    category: "git",
+    categoryLabel: "Git Lab",
+    number: "Git 6",
+    title: "Merge with Custom Commit Message",
+    lang: "git",
+    filename: "git_program6.sh",
+    description: "6. Write the command to merge “feature-branch” into “master” while providing a custom commit message for the merge.",
+    steps: [
+      { label: "Setup workspace and initialize repo", code: "mkdir exp6_merge_custom_msg\ncd exp6_merge_custom_msg\ngit init" },
+      { label: "Create initial commit on master", code: "git checkout -B master\necho \"Project baseline structure\" > index.html\ngit add index.html\ngit commit -m \"Initial commit: Set up project structure\"" },
+      { label: "Create and switch to feature-branch", code: "git checkout -b feature-branch" },
+      { label: "Add and commit changes on feature-branch", code: "echo \"Adding user authentication module\" > auth.js\ngit add auth.js\ngit commit -m \"Feat: Add authentication module\"" },
+      { label: "Switch back to master", code: "git checkout master" },
+      { label: "Merge with custom commit message", code: "git merge feature-branch --no-ff -m \"Merge branch 'feature-branch' into master: Integrated auth module\"" },
+      { label: "Verify custom merge commit", code: "git log --oneline --graph -n 3" }
+    ],
+    code: `# 1. Setup workspace and initialize repo
+mkdir exp6_merge_custom_msg
+cd exp6_merge_custom_msg
+git init
+
+# 2. Create initial commit on master
+git checkout -B master
+echo "Project baseline structure" > index.html
+git add index.html
+git commit -m "Initial commit: Set up project structure"
+
+# 3. Create and switch to feature-branch
+git checkout -b feature-branch
+
+# 4. Add and commit changes on feature-branch
+echo "Adding user authentication module" > auth.js
+git add auth.js
+git commit -m "Feat: Add authentication module"
+
+# 5. Switch back to master
+git checkout master
+
+# 6. Merge with custom commit message
+git merge feature-branch --no-ff -m "Merge branch 'feature-branch' into master: Integrated auth module"
+
+# 7. Verify custom merge commit
+git log --oneline --graph -n 3`
+  },
+  {
+    id: "git-7",
+    category: "git",
+    categoryLabel: "Git Lab",
+    number: "Git 7",
+    title: "Create a Lightweight Git Tag",
+    lang: "git",
+    filename: "git_program7.sh",
+    description: "7. Write the command to create a lightweight Git tag named “v1.0” for a commit in your local repository.",
+    steps: [
+      { label: "Setup workspace and initialize repo", code: "mkdir exp7_git_tags\ncd exp7_git_tags\ngit init" },
+      { label: "Create initial commit on master", code: "git checkout -B master\necho \"Release ready source code\" > app.py\ngit add app.py\ngit commit -m \"feat: complete initial release version\"" },
+      { label: "Create lightweight tag v1.0", code: "git tag v1.0" },
+      { label: "List tags to verify", code: "git tag" },
+      { label: "Inspect tagged commit", code: "git show v1.0" },
+      { label: "Verify tag in commit log", code: "git log --oneline --decorate -n 1" }
+    ],
+    code: `# 1. Setup workspace and initialize repo
+mkdir exp7_git_tags
+cd exp7_git_tags
+git init
+
+# 2. Create initial commit on master
+git checkout -B master
+echo "Release ready source code" > app.py
+git add app.py
+git commit -m "feat: complete initial release version"
+
+# 3. Create lightweight tag v1.0
+git tag v1.0
+
+# 4. List tags to verify
+git tag
+
+# 5. Inspect tagged commit
+git show v1.0
+
+# 6. Verify tag in commit log
+git log --oneline --decorate -n 1`
+  },
+  {
+    id: "git-8",
+    category: "git",
+    categoryLabel: "Git Lab",
+    number: "Git 8",
+    title: "Cherry-Pick a Range of Commits",
+    lang: "git",
+    filename: "git_program8.sh",
+    description: "8. Write the command to cherry-pick a range of commits from “source-branch” to the current branch.",
+    steps: [
+      { label: "Setup workspace and initialize repo", code: "mkdir exp8_cherry_pick\ncd exp8_cherry_pick\ngit init" },
+      { label: "Create base commit on master", code: "git checkout -B master\necho \"Initial baseline system\" > base.txt\ngit add base.txt\ngit commit -m \"Initial commit on master\"" },
+      { label: "Create and switch to source-branch", code: "git checkout -b source-branch" },
+      { label: "Add three commits on source-branch", code: "echo \"Feature part 1\" > part1.txt\ngit add part1.txt\ngit commit -m \"Feat: Add part 1\"\n\necho \"Feature part 2\" > part2.txt\ngit add part2.txt\ngit commit -m \"Feat: Add part 2\"\n\necho \"Feature part 3\" > part3.txt\ngit add part3.txt\ngit commit -m \"Feat: Add part 3\"" },
+      { label: "View commit IDs on source-branch", code: "git log --oneline" },
+      { label: "Switch back to master", code: "git checkout master" },
+      { label: "Cherry-pick range of commits", code: "git cherry-pick <start-commit-id>^..<end-commit-id>" },
+      { label: "Verify cherry-picked commits", code: "git log --oneline --graph\nls" }
+    ],
+    code: `# 1. Setup workspace and initialize repo
+mkdir exp8_cherry_pick
+cd exp8_cherry_pick
+git init
+
+# 2. Create base commit on master
+git checkout -B master
+echo "Initial baseline system" > base.txt
+git add base.txt
+git commit -m "Initial commit on master"
+
+# 3. Create and switch to source-branch
+git checkout -b source-branch
+
+# 4. Add three commits on source-branch
+echo "Feature part 1" > part1.txt
+git add part1.txt
+git commit -m "Feat: Add part 1"
+
+echo "Feature part 2" > part2.txt
+git add part2.txt
+git commit -m "Feat: Add part 2"
+
+echo "Feature part 3" > part3.txt
+git add part3.txt
+git commit -m "Feat: Add part 3"
+
+# 5. View commit IDs on source-branch
+git log --oneline
+
+# 6. Switch back to master
+git checkout master
+
+# 7. Cherry-pick range (or 'git cherry-pick master..source-branch')
+git cherry-pick <start-commit-id>^..<end-commit-id>
+
+# 8. Verify cherry-picked commits
+git log --oneline --graph
+ls`
+  },
+  {
+    id: "git-9",
+    category: "git",
+    categoryLabel: "Git Lab",
+    number: "Git 9",
+    title: "View Specific Commit Details",
+    lang: "git",
+    filename: "git_program9.sh",
+    description: "9. Given a commit ID, view the details of that specific commit, including author, date, and commit message.",
+    steps: [
+      { label: "Setup workspace and initialize repo", code: "mkdir exp9_view_commit\ncd exp9_view_commit\ngit init" },
+      { label: "Configure local author details", code: "git config user.name \"Student Author\"\ngit config user.email \"student@example.com\"" },
+      { label: "Create a sample commit", code: "echo \"Important project configuration data\" > config.json\ngit add config.json\ngit commit -m \"feat(config): add primary system configuration file\"" },
+      { label: "Get the commit ID", code: "git log --oneline" },
+      { label: "View full details of the commit", code: "git show <commit-id>" },
+      { label: "View metadata only (no diff)", code: "git show -s <commit-id>" }
+    ],
+    code: `# 1. Setup workspace and initialize repo
+mkdir exp9_view_commit
+cd exp9_view_commit
+git init
+
+# 2. Configure local author details
+git config user.name "Student Author"
+git config user.email "student@example.com"
+
+# 3. Create a sample commit
+echo "Important project configuration data" > config.json
+git add config.json
+git commit -m "feat(config): add primary system configuration file"
+
+# 4. Get the commit ID
+git log --oneline
+
+# 5. View full details of the commit
+git show <commit-id>
+
+# 6. View metadata only (no diff)
+git show -s <commit-id>`
+  },
+  {
+    id: "git-10",
+    category: "git",
+    categoryLabel: "Git Lab",
+    number: "Git 10",
+    title: "Filter Commits by Author & Date",
+    lang: "git",
+    filename: "git_program10.sh",
+    description: "10. Display all commits made by author “JohnDoe” between January 1, 2025 and December 31, 2025.",
+    steps: [
+      { label: "Setup workspace and initialize repo", code: "mkdir exp10_filter_history\ncd exp10_filter_history\ngit init" },
+      { label: "Create sample commits (Git Bash / Linux / macOS)", code: "GIT_AUTHOR_NAME=\"JohnDoe\" GIT_AUTHOR_EMAIL=\"johndoe@example.com\" \\\nGIT_AUTHOR_DATE=\"2024-06-15T10:00:00\" GIT_COMMITTER_DATE=\"2024-06-15T10:00:00\" \\\ngit commit --allow-empty -m \"JohnDoe commit in 2024\"\n\nGIT_AUTHOR_NAME=\"JohnDoe\" GIT_AUTHOR_EMAIL=\"johndoe@example.com\" \\\nGIT_AUTHOR_DATE=\"2025-03-20T11:00:00\" GIT_COMMITTER_DATE=\"2025-03-20T11:00:00\" \\\ngit commit --allow-empty -m \"JohnDoe commit in March 2025\"\n\nGIT_AUTHOR_NAME=\"AliceSmith\" GIT_AUTHOR_EMAIL=\"alice@example.com\" \\\nGIT_AUTHOR_DATE=\"2025-07-10T14:30:00\" GIT_COMMITTER_DATE=\"2025-07-10T14:30:00\" \\\ngit commit --allow-empty -m \"Alice commit in July 2025\"\n\nGIT_AUTHOR_NAME=\"JohnDoe\" GIT_AUTHOR_EMAIL=\"johndoe@example.com\" \\\nGIT_AUTHOR_DATE=\"2025-11-05T09:15:00\" GIT_COMMITTER_DATE=\"2025-11-05T09:15:00\" \\\ngit commit --allow-empty -m \"JohnDoe commit in November 2025\"" },
+      { label: "Display commits by JohnDoe in 2025", code: "git log --author=\"JohnDoe\" --since=\"2025-01-01\" --until=\"2025-12-31\"" },
+      { label: "Display in single-line format", code: "git log --author=\"JohnDoe\" --since=\"2025-01-01\" --until=\"2025-12-31\" --pretty=format:\"%h - %an (%ad): %s\" --date=short" }
+    ],
+    code: `# 1. Setup workspace and initialize repo
+mkdir exp10_filter_history
+cd exp10_filter_history
+git init
+
+# 2. Create sample commits with authors & dates (Git Bash / Linux / macOS)
+GIT_AUTHOR_NAME="JohnDoe" GIT_AUTHOR_EMAIL="johndoe@example.com" \\
+GIT_AUTHOR_DATE="2024-06-15T10:00:00" GIT_COMMITTER_DATE="2024-06-15T10:00:00" \\
+git commit --allow-empty -m "JohnDoe commit in 2024"
+
+GIT_AUTHOR_NAME="JohnDoe" GIT_AUTHOR_EMAIL="johndoe@example.com" \\
+GIT_AUTHOR_DATE="2025-03-20T11:00:00" GIT_COMMITTER_DATE="2025-03-20T11:00:00" \\
+git commit --allow-empty -m "JohnDoe commit in March 2025"
+
+GIT_AUTHOR_NAME="AliceSmith" GIT_AUTHOR_EMAIL="alice@example.com" \\
+GIT_AUTHOR_DATE="2025-07-10T14:30:00" GIT_COMMITTER_DATE="2025-07-10T14:30:00" \\
+git commit --allow-empty -m "Alice commit in July 2025"
+
+GIT_AUTHOR_NAME="JohnDoe" GIT_AUTHOR_EMAIL="johndoe@example.com" \\
+GIT_AUTHOR_DATE="2025-11-05T09:15:00" GIT_COMMITTER_DATE="2025-11-05T09:15:00" \\
+git commit --allow-empty -m "JohnDoe commit in November 2025"
+
+# 3. Display commits by JohnDoe in 2025
+git log --author="JohnDoe" --since="2025-01-01" --until="2025-12-31"
+
+# 4. Display in single-line format
+git log --author="JohnDoe" --since="2025-01-01" --until="2025-12-31" --pretty=format:"%h - %an (%ad): %s" --date=short`
+  },
+  {
+    id: "git-11",
+    category: "git",
+    categoryLabel: "Git Lab",
+    number: "Git 11",
+    title: "Display Last Five Commits",
+    lang: "git",
+    filename: "git_program11.sh",
+    description: "11. Write the command to display the last five commits in the repository’s history.",
+    steps: [
+      { label: "Setup workspace and initialize repo", code: "mkdir exp11_last_commits\ncd exp11_last_commits\ngit init" },
+      { label: "Create 7 sample commits", code: "for i in {1..7}; do\n  echo \"Log entry $i\" > \"file_$i.txt\"\n  git add \"file_$i.txt\"\n  git commit -m \"Commit number $i: Add file_$i.txt\"\ndone" },
+      { label: "Display last 5 commits (full details)", code: "git log -n 5" },
+      { label: "Display last 5 commits (one-line format)", code: "git log --oneline -5" }
+    ],
+    code: `# 1. Setup workspace and initialize repo
+mkdir exp11_last_commits
+cd exp11_last_commits
+git init
+
+# 2. Create 7 sample commits
+for i in {1..7}; do
+  echo "Log entry $i" > "file_$i.txt"
+  git add "file_$i.txt"
+  git commit -m "Commit number $i: Add file_$i.txt"
+done
+
+# 3. Display last 5 commits (full details)
+git log -n 5
+
+# 4. Display last 5 commits (one-line format)
+git log --oneline -5`
+  },
+  {
+    id: "git-12",
+    category: "git",
+    categoryLabel: "Git Lab",
+    number: "Git 12",
+    title: "Undo a Commit with git revert",
+    lang: "git",
+    filename: "git_program12.sh",
+    description: "12. Write the command to undo the changes introduced by the commit with the ID “abc123”.",
+    steps: [
+      { label: "Setup workspace and initialize repo", code: "mkdir exp12_revert_commit\ncd exp12_revert_commit\ngit init" },
+      { label: "Create stable base commit", code: "echo \"Stable production code\" > app.js\ngit add app.js\ngit commit -m \"feat: stable production code\"" },
+      { label: "Introduce faulty commit", code: "echo \"Unwanted buggy line\" >> app.js\ngit add app.js\ngit commit -m \"fix: faulty bug patch\"" },
+      { label: "Add subsequent unrelated commit", code: "echo \"Subsequent unrelated feature\" > feature.js\ngit add feature.js\ngit commit -m \"feat: add unrelated feature\"" },
+      { label: "Find commit hash to undo", code: "git log --oneline" },
+      { label: "Undo changes using git revert", code: "git revert abc123" },
+      { label: "Verify revert commit and file contents", code: "git log --oneline -n 3\ncat app.js" }
+    ],
+    code: `# 1. Setup workspace and initialize repo
+mkdir exp12_revert_commit
+cd exp12_revert_commit
+git init
+
+# 2. Create stable base commit
+echo "Stable production code" > app.js
+git add app.js
+git commit -m "feat: stable production code"
+
+# 3. Introduce faulty commit
+echo "Unwanted buggy line" >> app.js
+git add app.js
+git commit -m "fix: faulty bug patch"
+
+# 4. Add subsequent unrelated commit
+echo "Subsequent unrelated feature" > feature.js
+git add feature.js
+git commit -m "feat: add unrelated feature"
+
+# 5. Find commit hash to undo
+git log --oneline
+
+# 6. Undo changes using git revert (replace abc123 with real hash; add --no-edit to skip editor)
+git revert abc123
+
+# 7. Verify revert commit and file contents
+git log --oneline -n 3
+cat app.js`
+  }
+];
+  </script>
+  <script>
+    const ALL_PROGRAMS = [
+      ...(typeof JAVA_PROGRAMS !== "undefined" ? JAVA_PROGRAMS : []),
+      ...(typeof DSA_PROGRAMS !== "undefined" ? DSA_PROGRAMS : []),
+      ...(typeof GIT_PROGRAMS !== "undefined" ? GIT_PROGRAMS : [])
+    ];
+
+    const CATEGORIES = [
+      { id: "all", label: "All Programs" },
+      { id: "java", label: "Java Lab" },
+      { id: "dsa-a", label: "DSA Part A" },
+      { id: "dsa-b", label: "DSA Part B" },
+      { id: "git", label: "Git Lab" }
+    ];
+
+    let activeCategory = "all";
+    let searchQuery = "";
+    let currentModalProgram = null;
+
+    const tabsEl = document.getElementById("tabs");
+    const gridEl = document.getElementById("grid");
+    const searchInput = document.getElementById("searchInput");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSubtitle = document.getElementById("modalSubtitle");
+    const modalBody = document.getElementById("modalBody");
+    const modalCopyBtn = document.getElementById("modalCopyBtn");
+    const modalDownloadBtn = document.getElementById("modalDownloadBtn");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+    const toastEl = document.getElementById("toast");
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1800);
+    }
+
+    async function copyText(text, btn, msg = "Code copied to clipboard!") {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      if (btn) {
+        const orig = btn.textContent;
+        btn.textContent = "Copied!";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove("copied");
+        }, 1400);
+      }
+      showToast(msg);
+    }
+
+    function downloadProgram(prog) {
+      const blob = new Blob([prog.code], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = prog.filename || `${prog.id}.${prog.lang}`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function renderTabs() {
+      tabsEl.innerHTML = "";
+      CATEGORIES.forEach(cat => {
+        const count = cat.id === "all"
+          ? ALL_PROGRAMS.length
+          : ALL_PROGRAMS.filter(p => p.category === cat.id).length;
+        const btn = document.createElement("button");
+        btn.className = `tab ${activeCategory === cat.id ? "active" : ""}`;
+        btn.innerHTML = `${cat.label} <span class="count">${count}</span>`;
+        btn.onclick = () => {
+          activeCategory = cat.id;
+          renderTabs();
+          renderGrid();
+        };
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderGrid() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = ALL_PROGRAMS.filter(p => {
+        const matchCat = activeCategory === "all" || p.category === activeCategory;
+        if (!matchCat) return false;
+        if (!q) return true;
+        return (
+          p.title.toLowerCase().includes(q) ||
+          p.number.toLowerCase().includes(q) ||
+          p.categoryLabel.toLowerCase().includes(q) ||
+          (p.description && p.description.toLowerCase().includes(q)) ||
+          p.code.toLowerCase().includes(q)
+        );
+      });
+
+      gridEl.innerHTML = "";
+      if (filtered.length === 0) {
+        gridEl.innerHTML = `<div class="empty">No matching programs found. Try another keyword.</div>`;
+        return;
+      }
+
+      filtered.forEach(prog => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const previewLines = prog.code.split("\n").slice(0, 6).join("\n");
+
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="badge ${prog.lang}">${prog.lang.toUpperCase()} &bull; ${prog.categoryLabel}</span>
+            <span class="prog-num">${prog.number}</span>
+          </div>
+          <h2>${prog.title}</h2>
+          <p>${prog.description || "KVG Lab Program"}</p>
+          <pre class="code-preview"></pre>
+          <div class="card-actions">
+            <button class="btn btn-primary copy-btn">Copy Code</button>
+            <button class="btn view-btn">View</button>
+          </div>
+        `;
+
+        card.querySelector(".code-preview").textContent = previewLines;
+        const copyBtn = card.querySelector(".copy-btn");
+        copyBtn.onclick = () => copyText(prog.code, copyBtn);
+
+        card.querySelector(".view-btn").onclick = () => openModal(prog);
+        gridEl.appendChild(card);
+      });
+    }
+
+    function openModal(prog) {
+      currentModalProgram = prog;
+      modalTitle.textContent = `${prog.number}: ${prog.title}`;
+      modalSubtitle.textContent = `${prog.categoryLabel} • ${prog.filename}`;
+      modalCopyBtn.textContent = prog.steps ? "Copy All" : "Copy Code";
+
+      modalBody.innerHTML = "";
+      if (prog.steps && prog.steps.length) {
+        const list = document.createElement("div");
+        list.className = "steps-list";
+        prog.steps.forEach((step, idx) => {
+          const item = document.createElement("div");
+          item.className = "step-item";
+
+          const label = document.createElement("div");
+          label.className = "step-label";
+          label.textContent = `${idx + 1}. ${step.label}`;
+
+          const wrap = document.createElement("div");
+          wrap.className = "step-code-wrap";
+
+          const pre = document.createElement("pre");
+          pre.textContent = step.code;
+
+          const btn = document.createElement("button");
+          btn.className = "step-copy-btn";
+          btn.textContent = "Copy";
+          btn.onclick = () => copyText(step.code, btn, "Command copied!");
+
+          wrap.appendChild(pre);
+          wrap.appendChild(btn);
+          item.appendChild(label);
+          item.appendChild(wrap);
+          list.appendChild(item);
+        });
+        modalBody.appendChild(list);
+      } else {
+        const pre = document.createElement("pre");
+        pre.textContent = prog.code;
+        modalBody.appendChild(pre);
+      }
+
+      modalBackdrop.classList.add("open");
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+      currentModalProgram = null;
+    }
+
+    modalCloseBtn.onclick = closeModal;
+    modalBackdrop.onclick = (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    };
+    modalCopyBtn.onclick = () => {
+      if (currentModalProgram) copyText(currentModalProgram.code, modalCopyBtn);
+    };
+    modalDownloadBtn.onclick = () => {
+      if (currentModalProgram) downloadProgram(currentModalProgram);
+    };
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderGrid();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement !== searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+      } else if (e.key === "Escape" && modalBackdrop.classList.contains("open")) {
+        closeModal();
+      }
+    });
+
+    renderTabs();
+    renderGrid();
+  </script>
+</body>
+</html>
